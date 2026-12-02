@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(158,217,182,0.045)" stroke-width="1"/>
+    </pattern>
+    <marker id="dotG" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5">
+      <circle cx="5" cy="5" r="4" fill="#78dca6"/>
+    </marker>
+  </defs>
+
+  <!-- Obsidian card background so diagram renders cleanly in GitHub Light & Dark themes -->
+  <rect width="1120" height="680" rx="18" fill="#080d0a"/>
+  <rect width="1120" height="680" rx="18" fill="url(#grid)"/>
+  <rect x="1.5" y="1.5" width="1117" height="677" rx="17" fill="none" stroke="rgba(158,217,182,0.16)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="42" y="48" fill="#eaf2ec" font-size="22" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Rootnote — Hardware Wiring Schematic</text>
+  <text x="42" y="72" fill="#82968a" font-size="13">ESP32 DevKit  ·  0.96&quot; I2C OLED (SSD1306)  ·  Symmetric 10k Bias Divider  ·  D27 Display Toggle Switch</text>
+
+  <!-- ==================== 3V3 RAIL (Top, Amber #ddb06d) ==================== -->
+  <polyline points="450,190 270,190 270,208" fill="none" stroke="#ddb06d" stroke-width="2.6" stroke-linejoin="round"/>
+  <polyline points="395,190 395,126 745,126 745,215 780,215" fill="none" stroke="#ddb06d" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="395" cy="190" r="4.5" fill="#ddb06d"/>
+  <text x="330" y="180" fill="#ddb06d" font-size="11.5" font-weight="700">3.3V RAIL</text>
+  <text x="550" y="117" fill="#ddb06d" font-size="11">3V3 → OLED VCC</text>
+
+  <!-- ==================== TOP 10k RESISTOR (x=270, y=208..272) ==================== -->
+  <polyline points="270,208 270,218 261,223 279,231 261,239 279,247 261,255 279,263 270,268 270,290" fill="none" stroke="#ddb06d" stroke-width="2.3" stroke-linejoin="round"/>
+  <text x="248" y="242" text-anchor="end" fill="#eaf2ec" font-size="12" font-weight="700">10 kΩ</text>
+  <text x="248" y="257" text-anchor="end" fill="#82968a" font-size="10.5">(or 2×10k = 20k)</text>
+
+  <!-- ==================== D32 SENSE LINE & 1k ESD RESISTOR ==================== -->
+  <line x1="450" y1="290" x2="245" y2="290" stroke="#78dca6" stroke-width="2.8"/>
+  <circle cx="270" cy="290" r="5" fill="#78dca6"/>
+  <!-- 1k horizontal resistor (x=175..245, y=290) -->
+  <polyline points="245,290 236,290 231,281 223,299 215,281 207,299 199,281 191,299 186,290 154,290" fill="none" stroke="#78dca6" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="211" y="272" text-anchor="middle" fill="#78dca6" font-size="11.5" font-weight="700">1 kΩ</text>
+
+  <!-- ==================== BOTTOM 10k RESISTOR (x=270, y=290..395) ==================== -->
+  <polyline points="270,290 270,316 261,321 279,329 261,337 279,345 261,353 279,361 270,366 270,415" fill="none" stroke="#7cc4fa" stroke-width="2.3" stroke-linejoin="round"/>
+  <text x="248" y="346" text-anchor="end" fill="#eaf2ec" font-size="12" font-weight="700">10 kΩ</text>
+  <text x="248" y="361" text-anchor="end" fill="#82968a" font-size="10.5">(or 2×10k = 20k)</text>
+
+  <!-- ==================== LEFT GND BUS (y=415) ==================== -->
+  <polyline points="270,415 450,415" fill="none" stroke="#9aa8a0" stroke-width="2.6"/>
+  <text x="355" y="406" text-anchor="middle" fill="#9aa8a0" font-size="11">GND BUS</text>
+
+  <!-- ==================== D25 REFERENCE BIAS LINE & 1k RESISTOR ==================== -->
+  <line x1="450" y1="490" x2="245" y2="490" stroke="#7cc4fa" stroke-width="2.8"/>
+  <polyline points="245,490 236,490 231,481 223,499 215,481 207,499 199,481 191,499 186,490 154,490" fill="none" stroke="#7cc4fa" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="211" y="472" text-anchor="middle" fill="#7cc4fa" font-size="11.5" font-weight="700">1 kΩ</text>
+  <text x="355" y="481" text-anchor="middle" fill="#7cc4fa" font-size="11">~1.1V Bias + AC Probe</text>
+
+  <!-- ==================== PLANT CLIP BADGES (Left) ==================== -->
+  <!-- Clip 1 -->
+  <rect x="34" y="256" width="120" height="68" rx="12" fill="#0d1712" stroke="#78dca6" stroke-width="1.8"/>
+  <text x="94" y="281" text-anchor="middle" fill="#78dca6" font-size="12" font-weight="700">CLIP 1 · LEAF</text>
+  <text x="94" y="299" text-anchor="middle" fill="#eaf2ec" font-size="11">Sensing Electrode</text>
+  <text x="94" y="314" text-anchor="middle" fill="#82968a" font-size="10">(damp tissue on leaf)</text>
+
+  <!-- Clip 2 -->
+  <rect x="34" y="456" width="120" height="68" rx="12" fill="#0d1418" stroke="#7cc4fa" stroke-width="1.8"/>
+  <text x="94" y="481" text-anchor="middle" fill="#7cc4fa" font-size="12" font-weight="700">CLIP 2 · SOIL</text>
+  <text x="94" y="499" text-anchor="middle" fill="#eaf2ec" font-size="11">Reference Bias</text>
+  <text x="94" y="514" text-anchor="middle" fill="#82968a" font-size="10">(soil or 2nd leaf)</text>
+
+  <!-- ==================== ESP32 DEVKIT MODULE (Center x=450..670, y=155..590) ==================== -->
+  <rect x="450" y="155" width="220" height="435" rx="14" fill="#101814" stroke="rgba(180,226,200,0.35)" stroke-width="2"/>
+  <!-- Shield can -->
+  <rect x="510" y="168" width="100" height="62" rx="6" fill="#1a241f" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+  <text x="560" y="196" text-anchor="middle" fill="#cbd8d0" font-size="11.5" font-weight="700">ESP-WROOM-32</text>
+  <text x="560" y="214" text-anchor="middle" fill="#82968a" font-size="10">Dual-Core MCU</text>
+  <text x="560" y="388" text-anchor="middle" fill="#78dca6" font-size="15" font-weight="700" font-family="system-ui, sans-serif">ESP32 DevKit</text>
+  <text x="560" y="408" text-anchor="middle" fill="#82968a" font-size="11">25 Hz ADC + Wi-Fi + WS</text>
+
+  <!-- USB port at bottom of ESP32 -->
+  <rect x="530" y="566" width="60" height="28" rx="4" fill="#202a24" stroke="#82968a" stroke-width="1.4"/>
+  <text x="560" y="584" text-anchor="middle" fill="#eaf2ec" font-size="10.5">5V USB</text>
+
+  <!-- Left Pins on ESP32 -->
+  <circle cx="450" cy="190" r="5" fill="#ddb06d"/>
+  <text x="462" y="194" fill="#ddb06d" font-size="12" font-weight="700">3V3</text>
+
+  <circle cx="450" cy="290" r="5" fill="#78dca6"/>
+  <text x="462" y="294" fill="#78dca6" font-size="12" font-weight="700">D32 (ADC1)</text>
+
+  <circle cx="450" cy="415" r="5" fill="#9aa8a0"/>
+  <text x="462" y="419" fill="#9aa8a0" font-size="12" font-weight="700">GND</text>
+
+  <circle cx="450" cy="490" r="5" fill="#7cc4fa"/>
+  <text x="462" y="494" fill="#7cc4fa" font-size="12" font-weight="700">D25 (DAC1)</text>
+
+  <circle cx="450" cy="555" r="5" fill="#e595e8"/>
+  <text x="462" y="559" fill="#e595e8" font-size="12" font-weight="700">D27 (BTN)</text>
+
+  <!-- Right Pins on ESP32 -->
+  <circle cx="670" cy="255" r="5" fill="#9ed9b6"/>
+  <text x="658" y="259" text-anchor="end" fill="#9ed9b6" font-size="12" font-weight="700">D22 (SCL)</text>
+
+  <circle cx="670" cy="295" r="5" fill="#f0b878"/>
+  <text x="658" y="299" text-anchor="end" fill="#f0b878" font-size="12" font-weight="700">D21 (SDA)</text>
+
+  <circle cx="670" cy="335" r="5" fill="#9aa8a0"/>
+  <text x="658" y="339" text-anchor="end" fill="#9aa8a0" font-size="12" font-weight="700">GND</text>
+
+  <!-- ==================== OLED DISPLAY MODULE (Right Top x=780..1080, y=160..375) ==================== -->
+  <rect x="780" y="160" width="295" height="215" rx="14" fill="#0d1518" stroke="rgba(124,196,250,0.45)" stroke-width="2"/>
+  <text x="928" y="186" text-anchor="middle" fill="#eaf2ec" font-size="13" font-weight="700">0.96&quot; I2C OLED (128×64)</text>
+
+  <!-- Simulated OLED screen inside module -->
+  <rect x="855" y="202" width="196" height="114" rx="7" fill="#040706" stroke="rgba(124,196,250,0.35)" stroke-width="1.4"/>
+  <text x="867" y="220" fill="#7cc4fa" font-size="10" font-weight="700">ROOTNOTE</text>
+  <text x="1038" y="220" text-anchor="end" fill="#78dca6" font-size="10">ACTIVE</text>
+  <line x1="864" y1="227" x2="1042" y2="227" stroke="#284048" stroke-width="1"/>
+  <path d="M866,278 Q888,245 910,275 T954,268 T998,284 T1040,260" fill="none" stroke="#78dca6" stroke-width="2"/>
+  <text x="953" y="348" text-anchor="middle" fill="#82968a" font-size="10.5">Live Wave  ↔  Site QR</text>
+
+  <!-- OLED Pins on Left Edge -->
+  <circle cx="780" cy="215" r="5" fill="#ddb06d"/>
+  <text x="792" y="219" fill="#ddb06d" font-size="11.5" font-weight="700">VCC</text>
+
+  <circle cx="780" cy="255" r="5" fill="#9ed9b6"/>
+  <text x="792" y="259" fill="#9ed9b6" font-size="11.5" font-weight="700">SCL</text>
+
+  <circle cx="780" cy="295" r="5" fill="#f0b878"/>
+  <text x="792" y="299" fill="#f0b878" font-size="11.5" font-weight="700">SDA</text>
+
+  <circle cx="780" cy="335" r="5" fill="#9aa8a0"/>
+  <text x="792" y="339" fill="#9aa8a0" font-size="11.5" font-weight="700">GND</text>
+
+  <!-- Clean horizontal traces ESP32 -> OLED -->
+  <line x1="670" y1="255" x2="780" y2="255" stroke="#9ed9b6" stroke-width="2.5"/>
+  <line x1="670" y1="295" x2="780" y2="295" stroke="#f0b878" stroke-width="2.5"/>
+  <line x1="670" y1="335" x2="780" y2="335" stroke="#9aa8a0" stroke-width="2.5"/>
+
+  <!-- ==================== ENCLOSURE PUSH BUTTON (Bottom Right x=780..1080, y=430..585) ==================== -->
+  <rect x="780" y="430" width="295" height="155" rx="14" fill="#130f16" stroke="rgba(229,149,232,0.42)" stroke-width="2"/>
+  <text x="928" y="458" text-anchor="middle" fill="#eaf2ec" font-size="13" font-weight="700">Display Toggle Push Button</text>
+  <text x="928" y="476" text-anchor="middle" fill="#82968a" font-size="10.5">Normally-Open Momentary Switch</text>
+
+  <!-- Switch symbol -->
+  <circle cx="885" cy="526" r="6" fill="none" stroke="#e595e8" stroke-width="2.2"/>
+  <circle cx="965" cy="526" r="6" fill="none" stroke="#9aa8a0" stroke-width="2.2"/>
+  <line x1="888" y1="521" x2="960" y2="500" stroke="#eaf2ec" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="924" y1="490" x2="924" y2="510" stroke="#e595e8" stroke-width="2"/>
+  <line x1="912" y1="490" x2="936" y2="490" stroke="#e595e8" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="780" y1="526" x2="879" y2="526" stroke="#e595e8" stroke-width="2.4"/>
+  <line x1="971" y1="526" x2="1030" y2="526" stroke="#9aa8a0" stroke-width="2.4"/>
+  <text x="928" y="566" text-anchor="middle" fill="#e595e8" font-size="10.5">Uses internal INPUT_PULLUP (no resistor needed)</text>
+
+  <!-- Clean D27 trace from ESP32 bottom-left (450,555) below ESP32 to Switch Left (780,526) -->
+  <polyline points="450,555 426,555 426,618 745,618 745,526 780,526" fill="none" stroke="#e595e8" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="585" y="610" text-anchor="middle" fill="#e595e8" font-size="11">GPIO 27 (D27) → Switch</text>
+
+  <!-- Clean GND branch from OLED GND bus (722,335) -> down -> Switch Right -->
+  <circle cx="722" cy="335" r="4.5" fill="#9aa8a0"/>
+  <polyline points="722,335 722,402 1030,402 1030,526" fill="none" stroke="#9aa8a0" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="895" y="394" text-anchor="middle" fill="#9aa8a0" font-size="10.5">GND → Switch</text>
+
+  <!-- Footer Note -->
+  <text x="42" y="655" fill="#6f8377" font-size="11.5">Note: Avoid strapping pins (GPIO 0, 2, 5, 12, 15) for external switches. Input-only pins (GPIO 34–39) lack internal pull-ups.</text>
+</svg>

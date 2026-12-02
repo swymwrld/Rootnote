@@ -1,0 +1,2125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rootnote — Nocturnal Botanical Sanctuary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #040706;
+  --obsidian: #070b09;
+  --surface: rgba(9, 15, 12, 0.74);
+  --surface-elevated: rgba(11, 18, 14, 0.88);
+  --hairline: rgba(180, 226, 200, 0.085);
+  --hairline-strong: rgba(180, 226, 200, 0.19);
+  --text: #eaf2ec;
+  --sage: #9ed9b6;
+  --muted: #76887d;
+  --dim: #48584f;
+  --accent: #78dca6;
+  --accent-soft: rgba(120, 220, 166, 0.14);
+  --amber: #ddb06d;
+  --red: #d97762;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); color-scheme: dark; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Nocturnal Atmospheric Layer (Vanta WebGL online + deep botanical nebula fallback offline) */
+#vanta-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+  background:
+    radial-gradient(62% 52% at 24% 26%, rgba(28, 88, 62, 0.36), transparent 70%),
+    radial-gradient(52% 48% at 78% 72%, rgba(20, 64, 46, 0.28), transparent 72%),
+    radial-gradient(90% 70% at 50% 100%, rgba(12, 34, 24, 0.52), transparent 80%);
+  transition: opacity 0.8s ease;
+}
+#vanta-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 38%, transparent 0%, rgba(4, 7, 6, 0.45) 62%, rgba(4, 7, 6, 0.94) 100%);
+}
+
+/* Sanctuary Shell — Adapts fluidly between Laptop 16:9/16:10 & Phone 9:16/9:19.5 */
+.sanctuary {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 32px 28px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  align-content: space-between;
+}
+
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+
+/* Header Bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+.brand-block { min-width: 0; flex: 1 1 auto; }
+.brand-kicker {
+  font: 10.5px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--muted);
+  display: inline-block;
+  flex: 0 0 auto;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.dot.ok { background: var(--accent); box-shadow: 0 0 12px rgba(120, 220, 166, 0.85); }
+.dot.warn { background: var(--amber); box-shadow: 0 0 10px rgba(221, 176, 109, 0.65); }
+.dot.bad { background: var(--red); box-shadow: 0 0 10px rgba(217, 119, 98, 0.65); }
+
+h1 {
+  margin: 0;
+  font: 400 clamp(32px, 4.2vw, 48px)/1 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.split-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+.hero-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  max-width: 58ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.45em;
+}
+.top-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.status-strip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 11px/1.2 var(--mono);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pill.ok { color: var(--accent); border-color: rgba(120, 220, 166, 0.3); background: rgba(120, 220, 166, 0.07); }
+.pill.warn { color: var(--amber); border-color: rgba(221, 176, 109, 0.3); background: rgba(221, 176, 109, 0.07); }
+.pill.bad { color: var(--red); border-color: rgba(217, 119, 98, 0.3); background: rgba(217, 119, 98, 0.07); }
+
+.shiny {
+  background: linear-gradient(110deg, var(--muted) 30%, #dff7e8 50%, var(--muted) 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+@keyframes shine {
+  0% { background-position: 180% 0; }
+  100% { background-position: -40% 0; }
+}
+
+/* Hairline Controls & Bioluminescent Buttons */
+button, select, input[type=text], input[type=number] {
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  background: rgba(180, 226, 200, 0.03);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 7px 14px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+select, input[type=text], input[type=number] { border-radius: 10px; }
+option, optgroup { background: #0a100d; color: var(--text); }
+button { cursor: pointer; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; }
+button:hover, select:hover { border-color: var(--hairline-strong); background: rgba(180, 226, 200, 0.07); }
+button.primary {
+  background: var(--sage);
+  color: #04120b;
+  border-color: var(--sage);
+  padding: 9px 20px;
+  font-weight: 600;
+}
+button.primary:hover { background: #bdebd0; box-shadow: 0 0 24px rgba(120, 220, 166, 0.28); }
+button.on {
+  background: var(--accent);
+  color: #03150c;
+  border-color: var(--accent);
+  box-shadow: 0 0 26px rgba(120, 220, 166, 0.34);
+}
+button.on:hover { background: #93ebb9; border-color: #93ebb9; }
+button.ghost { background: transparent; padding: 6px 12px; font-size: 12px; color: var(--muted); }
+button.ghost:hover { color: var(--text); }
+input[type=text] { width: 120px; font-family: var(--mono); font-size: 12px; }
+input[type=number] { width: 62px; font-family: var(--mono); font-size: 12px; }
+
+.section-label {
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Centerpiece Sanctuary Wave Chamber */
+.panel {
+  position: relative;
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(120, 220, 166, 0.06), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.panel:hover::before { opacity: 1; }
+.panel:hover { border-color: var(--hairline-strong); }
+
+.scope-chamber {
+  padding: 16px 20px 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.scope-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.scope-stage {
+  position: relative;
+  min-height: 220px;
+  height: clamp(235px, 41dvh, 410px);
+  border-radius: 14px;
+  background:
+    radial-gradient(60% 70% at 50% 50%, rgba(120, 220, 166, 0.055), transparent 72%),
+    linear-gradient(180deg, rgba(4, 7, 6, 0.28) 0%, rgba(4, 7, 6, 0.62) 100%);
+  border: 1px solid rgba(180, 226, 200, 0.06);
+  overflow: hidden;
+}
+canvas { width: 100%; height: 100%; display: block; }
+
+.scope-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 2px 12px;
+  font: 11px/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  min-height: 36px;
+}
+#scaleLbl {
+  min-width: 0;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scope-legend { flex: 0 0 auto; white-space: nowrap; }
+
+/* Jitter-Free Tabular Telemetry Ribbon */
+.telemetry-bar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  margin: 0 -20px;
+}
+.metric {
+  padding: 12px 14px;
+  border-right: 1px solid var(--hairline);
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+.metric:last-child { border-right: none; }
+.metric span {
+  font: 9.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.metric b {
+  font: 500 14.5px/1.25 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.25em;
+}
+.metric.highlight b { color: var(--accent); }
+
+/* Floating Sanctuary Dock (Always reachable, frames audio + drawer trigger cleanly) */
+.sanctuary-dock {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface-elevated);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+}
+.dock-left, .dock-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dock-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font: 11.5px/1.2 var(--mono);
+  color: var(--muted);
+}
+
+/* Floating Minimal Control Drawer (Right Rail on Laptop, Bottom Sheet on Phone) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(3, 6, 5, 0.48);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.control-drawer {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: min(430px, calc(100vw - 32px));
+  z-index: 35;
+  background: rgba(8, 13, 10, 0.92);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 22px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(120, 220, 166, 0.05);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  transform: translate3d(calc(100% + 28px), 0, 0);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+.control-drawer.open { transform: translate3d(0, 0, 0); }
+.drawer-handle {
+  display: none;
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--hairline-strong);
+  margin: 0 auto 8px;
+}
+.drawer-head {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+.drawer-body {
+  padding: 18px 20px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.drawer-section {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+.drawer-section:last-child { border-bottom: none; padding-bottom: 0; }
+
+/* Range Sliders */
+.ctls { display: grid; gap: 13px; }
+.ctl {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 56px;
+  gap: 10px;
+  align-items: center;
+}
+.ctl .lbl { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.ctl .val { font: 12px/1 var(--mono); text-align: right; color: var(--sage); font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--hairline-strong);
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--sage);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 10px rgba(120, 220, 166, 0.45);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.18); background: var(--accent); }
+
+/* Minimal Check Toggles */
+.toggles { display: flex; gap: 7px; flex-wrap: wrap; }
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  font-size: 11.5px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.toggle:hover { border-color: var(--hairline-strong); color: var(--text); }
+.toggle input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+.toggle:has(input:checked) {
+  border-color: rgba(120, 220, 166, 0.4);
+  background: rgba(120, 220, 166, 0.08);
+  color: var(--text);
+}
+
+.harm-wrap {
+  height: 92px;
+  border-radius: 12px;
+  padding: 6px 8px;
+  background: rgba(4, 7, 6, 0.45);
+  border: 1px solid var(--hairline);
+}
+
+.hint { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.divider { height: 1px; background: var(--hairline); margin: 8px 0; }
+
+/* QR Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(3, 6, 5, 0.8);
+  backdrop-filter: blur(12px);
+  display: none; place-items: center; padding: 18px;
+}
+.modal-backdrop.open { display: grid; }
+.modal-card {
+  width: min(500px, 100%);
+  background: #080d0a;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 20px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+.qr-box {
+  background: rgba(180, 226, 200, 0.03);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.qr-box img { width: 184px; height: 184px; border-radius: 10px; background: #fff; padding: 6px; }
+
+/* Tablet / Narrow Laptop */
+@media (max-width: 960px) {
+  .telemetry-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metric { border-bottom: 1px solid var(--hairline); }
+  .metric:nth-child(4n) { border-right: none; }
+  .metric:nth-child(n+5) { border-bottom: none; }
+  .metric.highlight { grid-column: span 2; border-right: none; }
+}
+
+/* Portrait Phone Ratios (9:16 / 9:19.5) */
+@media (max-width: 720px) {
+  .sanctuary {
+    padding: 14px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .top-actions { align-items: stretch; gap: 8px; }
+  .status-strip { justify-content: flex-start; gap: 6px; }
+  .hero-sub {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    height: 2.8em;
+    min-height: 2.8em;
+    font-size: 12px;
+  }
+  button, select { padding: 6px 11px; font-size: 12px; }
+  .scope-chamber { padding: 12px 12px 0; border-radius: 16px; }
+  .scope-head { margin-bottom: 6px; }
+  .scope-stage { min-height: 180px; height: clamp(185px, 29dvh, 250px); }
+  .scope-meta { font-size: 10px; padding: 8px 0 9px; min-height: 31px; }
+  .scope-legend { display: none; }
+  .telemetry-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 -12px;
+  }
+  .metric { padding: 8px 10px; border-bottom: 1px solid var(--hairline); }
+  .metric:nth-child(4n) { border-right: 1px solid var(--hairline); }
+  .metric:nth-child(2n) { border-right: none; }
+  .metric:nth-child(n+5) { border-bottom: 1px solid var(--hairline); }
+  .metric.highlight { grid-column: 1 / -1; border-right: none; border-bottom: none; }
+  .metric b { font-size: 13px; }
+  .sanctuary-dock {
+    border-radius: 16px;
+    padding: 9px 10px;
+    gap: 8px;
+  }
+  .dock-meta { display: none; }
+  button.primary { padding: 8px 16px; }
+
+  /* Floating Bottom Sheet Drawer on Portrait Phones */
+  .control-drawer {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 78dvh;
+    border-radius: 22px;
+    transform: translate3d(0, calc(100% + 24px), 0);
+  }
+  .drawer-handle { display: block; }
+  .drawer-head { padding: 10px 16px 12px; }
+  .drawer-body { padding: 14px 16px 20px; }
+  .ctl { grid-template-columns: 98px minmax(0, 1fr) 50px; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<div id="vanta-bg"></div>
+<div id="vanta-vignette"></div>
+
+<div class="sanctuary">
+  <header class="topbar gs-reveal">
+    <div class="brand-block">
+      <div class="brand-kicker">
+        <span class="dot" id="liveDot"></span>
+        <span>Nocturnal Botanical Sanctuary</span>
+      </div>
+      <h1 id="heroTitle">Rootnote</h1>
+      <p class="hero-sub" id="harmLbl">Translating living botanical potential &amp; conductance into quiet organic soundscapes.</p>
+    </div>
+    <div class="top-actions">
+      <div class="status-strip">
+        <span class="pill" id="srcPill">Not connected</span>
+        <span class="pill" id="contactPill">No data</span>
+        <span class="pill bad" id="errPill" style="display:none"></span>
+      </div>
+      <div class="row">
+        <button id="connectBtn" class="mag">Connect ESP32</button>
+        <button id="qrBtn" class="mag">QR Share</button>
+        <button id="demoBtn" class="mag">Demo</button>
+        <button id="resetBtn" class="ghost" title="Reset baseline &amp; recalibrate">Recalibrate</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel scope-chamber gs-reveal">
+    <div class="scope-head">
+      <span class="section-label" style="color:var(--accent)">Living Horizon · D32</span>
+      <div class="row">
+        <select id="winSel" aria-label="Time window"><option value="15">15 s</option><option value="30" selected>30 s</option><option value="60">60 s</option><option value="180">3 min</option></select>
+        <select id="viewSel" aria-label="Signal view"><option value="wave">Bio-wave</option><option value="plant">Drift removed</option><option value="raw">Pin voltage</option></select>
+      </div>
+    </div>
+    <div class="scope-stage">
+      <canvas id="sig"></canvas>
+    </div>
+    <div class="scope-meta">
+      <span id="scaleLbl">Waiting for signal stream</span>
+      <span class="scope-legend"><span style="color:var(--accent)">●</span> Note spore &nbsp;·&nbsp; <span style="color:var(--red)">┆</span> Event</span>
+    </div>
+    <div class="telemetry-bar">
+      <div class="metric"><span>Pin Voltage</span><b id="pinV">-</b></div>
+      <div class="metric"><span>Plant Drift</span><b id="plantV">-</b></div>
+      <div class="metric"><span>Bio-Wave / Cond</span><b id="bioV">-</b></div>
+      <div class="metric"><span>Noise 10s</span><b id="noiseV">-</b></div>
+      <div class="metric"><span>Level</span><b id="levelV">-</b></div>
+      <div class="metric"><span>Activity</span><b id="actV">-</b></div>
+      <div class="metric highlight"><span>Note / Pitch</span><b id="hzV">-</b></div>
+    </div>
+  </section>
+
+  <footer class="sanctuary-dock gs-reveal">
+    <div class="dock-left">
+      <button id="soundBtn" class="primary mag">Listen</button>
+      <span class="pill" id="activeStatePill">Standby</span>
+    </div>
+    <div class="dock-meta">
+      <span>D27 / BOOT button switches OLED wave &amp; QR</span>
+    </div>
+    <div class="dock-right">
+      <button id="drawerToggleBtn" class="mag">Controls</button>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="control-drawer" id="controlDrawer" aria-label="Synthesis & Field Log Controls" data-lenis-prevent>
+  <div class="drawer-head">
+    <div class="drawer-handle"></div>
+    <div class="row between">
+      <span class="section-label" style="color:var(--accent)">Sanctuary Controls</span>
+      <button id="drawerCloseBtn" class="ghost">Close</button>
+    </div>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-section">
+      <div class="row between">
+        <span class="section-label">Voice &amp; Scale</span>
+      </div>
+      <div class="row">
+        <select id="stringStyle" title="Instrument timbre" style="flex:1;min-width:140px">
+          <optgroup label="Strings">
+            <option value="guitar" selected>Acoustic Guitar</option>
+            <option value="guitar12">12-String Acoustic</option>
+            <option value="harp">Celtic Harp</option>
+            <option value="koto">Japanese Koto</option>
+            <option value="sitar">Sitar (Resonant)</option>
+            <option value="pizz">Pizzicato Violin</option>
+            <option value="bowed">Bowed Strings</option>
+          </optgroup>
+          <optgroup label="Synth Genres">
+            <option value="synthwave">Synthwave (80s Lead)</option>
+            <option value="lofi">Lo-Fi Chill Keys</option>
+            <option value="acid">Acid / Techno 303</option>
+            <option value="ambient">Ambient Cosmic Pad</option>
+            <option value="pluck">Future / Tropical Pluck</option>
+            <option value="chiptune">Chiptune (8-Bit)</option>
+          </optgroup>
+        </select>
+        <select id="scaleSel" title="Musical scale">
+          <option value="pentaMinor">Minor pentatonic</option><option value="pentaMajor">Major pentatonic</option>
+          <option value="minor">Minor</option><option value="major">Major</option>
+          <option value="dorian">Dorian</option><option value="bhairav">Bhairav</option>
+        </select>
+      </div>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="padOn" checked> Ambient pad</label>
+        <label class="toggle"><input type="checkbox" id="harmOn" checked> Harmonic voice</label>
+        <label class="toggle"><input type="checkbox" id="calmPulseOn"> Idle pulse</label>
+        <label class="toggle"><input type="checkbox" id="respOn"> Response bell</label>
+        <label class="toggle"><input type="checkbox" id="autoRange" checked> Auto zoom</label>
+      </div>
+      <div class="ctls">
+        <div class="ctl"><span class="lbl">Wave sensitivity</span><input type="range" id="waveSens" min="5" max="100" step="1" value="65"><span class="val" id="waveSensV"></span></div>
+        <div class="ctl"><span class="lbl">Root note</span><input type="range" id="root" min="24" max="55" step="1" value="36"><span class="val" id="rootV"></span></div>
+        <div class="ctl"><span class="lbl">Range (mV)</span><input type="range" id="range" min="2" max="200" step="1" value="10"><span class="val" id="rangeV"></span></div>
+        <div class="ctl"><span class="lbl">Brightness</span><input type="range" id="shimmer" min="0" max="100" step="1" value="45"><span class="val" id="shimmerV"></span></div>
+        <div class="ctl"><span class="lbl">Space (reverb)</span><input type="range" id="space" min="0" max="100" step="1" value="40"><span class="val" id="spaceV"></span></div>
+        <div class="ctl"><span class="lbl">Master volume</span><input type="range" id="vol" min="0" max="100" step="1" value="55"><span class="val" id="volV"></span></div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="row between">
+        <span class="section-label">Scale Degree Energy</span>
+      </div>
+      <div class="harm-wrap"><canvas id="harm"></canvas></div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="row between">
+        <span class="section-label">Field Log</span>
+        <span class="pill" id="recPill">Not recording</span>
+      </div>
+      <div class="row">
+        <input type="text" id="plantName" placeholder="tradescantia" aria-label="Plant species" style="flex:1;min-width:100px">
+        <input type="text" id="stage" placeholder="healthy" aria-label="Plant stage" style="flex:1;min-width:90px">
+        <input type="number" id="runNo" value="1" min="1" aria-label="Run number">
+      </div>
+      <div class="row">
+        <button id="recBtn">Start recording</button>
+        <button data-ev="water">W · Water</button>
+        <button data-ev="light">L · Light</button>
+        <button data-ev="mark">M · Mark</button>
+        <button id="saveBtn">Export CSV</button>
+      </div>
+      <p class="hint" style="margin:0">Press <code>W</code>, <code>L</code>, or <code>M</code> anytime to mark stimuli on the trace.</p>
+    </div>
+  </div>
+</aside>
+
+<div class="modal-backdrop" id="qrModal">
+  <div class="modal-card">
+    <div class="row between">
+      <span class="section-label" style="color:var(--accent)">Scan QR to Listen (Local Wi-Fi)</span>
+      <button id="qrCloseBtn">Close</button>
+    </div>
+    <p class="hint" style="margin:0">Anyone on the same <b>Wi-Fi network</b> can scan this QR code to open <b>Rootnote</b>, tap <b>Listen</b>, and hear the plant on headphones or a Bluetooth speaker.</p>
+    <div class="qr-box">
+      <span class="section-label">Open Rootnote</span>
+      <img id="qrAppImg" alt="App URL QR">
+      <span class="hint" id="qrAppTxt">http://rootnote.local</span>
+    </div>
+    <div class="divider"></div>
+    <div style="display:grid;gap:8px">
+      <span class="section-label">Change Wi-Fi Network</span>
+      <div class="row">
+        <input type="text" id="wifiSsid" placeholder="Wi-Fi SSID" style="flex:1;min-width:120px">
+        <input type="text" id="wifiPass" placeholder="Password" style="flex:1;min-width:120px">
+        <button id="wifiSaveBtn" class="primary">Save &amp; Join</button>
+      </div>
+      <span class="hint" id="wifiStatusTxt">Connecting to local Wi-Fi...</span>
+    </div>
+  </div>
+</div>
+
+<!-- External Motion & WebGL Libraries (Lenis, GSAP, Three.js, Vanta.js) -->
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let SAMPLE_HZ = 25, lastArrival = 0;
+const KEEP_S = 200;
+
+// ---------------- Kinetic UI Layer (Lenis + GSAP + Vanta + Floating Drawer)
+let vantaEffect = null;
+(function initMotionUI() {
+  const titleEl = $("heroTitle");
+  if (titleEl) {
+    const rawText = titleEl.textContent;
+    titleEl.innerHTML = [...rawText].map(ch => `<span class="split-char">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+  }
+
+  document.querySelectorAll(".panel").forEach(p => {
+    p.addEventListener("pointermove", e => {
+      const r = p.getBoundingClientRect();
+      p.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      p.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  try {
+    if (window.VANTA && window.THREE) {
+      vantaEffect = VANTA.FOG({
+        el: "#vanta-bg",
+        mouseControls: true,
+        touchControls: false,
+        gyroControls: false,
+        minHeight: 200,
+        minWidth: 200,
+        highlightColor: 0x1e5c42,
+        midtoneColor: 0x0b261c,
+        lowlightColor: 0x040706,
+        baseColor: 0x040706,
+        blurFactor: 0.74,
+        speed: 0.45,
+        zoom: 0.85
+      });
+    }
+  } catch (e) {}
+
+  // GSAP + Lenis synchronization
+  try {
+    if (window.gsap) {
+      gsap.from(".split-char", {
+        opacity: 0,
+        y: 16,
+        filter: "blur(8px)",
+        duration: 0.85,
+        stagger: 0.04,
+        ease: "power3.out"
+      });
+      gsap.from(".gs-reveal", {
+        opacity: 0,
+        y: 18,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform"
+      });
+      document.querySelectorAll(".mag").forEach(btn => {
+        const qx = gsap.quickTo(btn, "x", { duration: 0.35, ease: "power3" });
+        const qy = gsap.quickTo(btn, "y", { duration: 0.35, ease: "power3" });
+        btn.addEventListener("pointermove", e => {
+          const r = btn.getBoundingClientRect();
+          qx((e.clientX - r.left - r.width / 2) * 0.16);
+          qy((e.clientY - r.top - r.height / 2) * 0.16);
+        });
+        btn.addEventListener("pointerleave", () => { qx(0); qy(0); });
+      });
+    }
+    if (window.Lenis) {
+      const lenis = new Lenis({
+        duration: 1.15,
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+      if (window.gsap) {
+        gsap.ticker.add(time => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+    }
+  } catch (e) {}
+})();
+
+function pulseUIOnNote(vel) {
+  try {
+    if (vantaEffect && vantaEffect.setOptions && window.gsap) {
+      const proxy = { spd: 0.55 + vel * 1.4 };
+      vantaEffect.setOptions({ speed: proxy.spd });
+      gsap.to(proxy, {
+        spd: 0.55,
+        duration: 1.1,
+        overwrite: true,
+        onUpdate: () => { if (vantaEffect && vantaEffect.setOptions) vantaEffect.setOptions({ speed: proxy.spd }); }
+      });
+    }
+  } catch (e) {}
+}
+
+// ---------------- signal state
+const samples = [];          // {t, raw, plant, wave, cond, glitch}
+const events = [];           // {t, type}
+const noteDots = [];         // {t, plant, wave, born}
+let t0 = null;
+let smooth = null, baseline = null, prevSmooth = null, rate = 0, activity = 0, level = 0.5;
+let espWaveMv = null, espCond = null, condSmooth = null, condBase = null, bioWave = 0;
+let lastSampleAt = 0;
+let source = null;           // "serial" | "demo"
+
+// Glitch / disconnect guard with Schmitt hysteresis & 1.5 s plug-in settle
+let wasConnected = false, settleCount = 0, glitchUntil = -1, glitching = false;
+let lowCount = 0, noContact = false;
+const rateHist = [];
+let rateP90 = 3.0;
+const changeHist = [];
+let changeMed = 0, changeMad = 1, lastBellAt = -99;
+
+function addSample(raw) {
+  const now = performance.now();
+  if (t0 === null) t0 = now;
+  const t = (now - t0) / 1000;
+  if (lastArrival) {
+    const gap = (now - lastArrival) / 1000;
+    if (gap > 0.005 && gap < 0.5) SAMPLE_HZ += 0.05 * (1 / gap - SAMPLE_HZ);
+  }
+  lastArrival = now;
+  lastSampleAt = now;
+
+  const rawOk = wasConnected
+    ? (raw >= 220 && raw <= 2900)
+    : (raw >= 260 && raw <= 2800);
+  lowCount = rawOk ? 0 : lowCount + 1;
+  noContact = lowCount >= 10;
+  const connected = rawOk || (wasConnected && !noContact);
+  glitching = !rawOk;
+
+  let plant = 0;
+  if (!connected) {
+    wasConnected = false;
+    settleCount = 0;
+    condSmooth = condBase = null;
+    rate = 0;
+    activity = 0;
+    bioWave = 0;
+    currentHz = 0;
+    if (noContact && typeof StringSynth !== "undefined") StringSynth.releaseAll();
+  } else {
+    if (!wasConnected || smooth === null) {
+      smooth = baseline = prevSmooth = raw;
+      condSmooth = espCond;
+      condBase = espCond;
+      bioWave = 0;
+      settleCount = Math.round(SAMPLE_HZ * 0.4);
+      wasConnected = true;
+    } else if (settleCount > 0) {
+      settleCount--;
+      smooth = baseline = prevSmooth = raw;
+      if (espCond !== null) condSmooth = condBase = espCond;
+      bioWave = 0;
+    } else if (rawOk) {
+      prevSmooth = smooth;
+      smooth += Math.min(1, 4 / SAMPLE_HZ) * (raw - smooth);
+      baseline += (0.045 / SAMPLE_HZ) * (smooth - baseline);
+    }
+    plant = smooth - baseline;
+    const r = (smooth - prevSmooth) * SAMPLE_HZ;
+    rate += Math.min(1, 4 / SAMPLE_HZ) * (r - rate);
+
+    if (settleCount === 0) {
+      if (espCond !== null && rawOk) {
+        condSmooth = condSmooth === null ? espCond : condSmooth + Math.min(1, 0.8 / SAMPLE_HZ) * (espCond - condSmooth);
+        condBase = condBase === null ? condSmooth : condBase + (0.035 / SAMPLE_HZ) * (condSmooth - condBase);
+      }
+      const condDelta = (condSmooth !== null && condBase !== null) ? (condSmooth - condBase) : 0;
+      const targetWave = espWaveMv !== null ? (espWaveMv + 0.06 * condDelta) : plant;
+      const waveAlpha = espWaveMv !== null ? Math.min(1, 10 / SAMPLE_HZ) : Math.min(1, 3 / SAMPLE_HZ);
+      bioWave = bioWave + waveAlpha * (targetWave - bioWave);
+
+      rateHist.push(Math.abs(rate));
+      if (rateHist.length > SAMPLE_HZ * 20) rateHist.shift();
+      if (rateHist.length > SAMPLE_HZ * 5 && rateHist.length % 15 === 0) {
+        const s = rateHist.slice().sort((a, b) => a - b);
+        rateP90 = Math.max(0.08, s[Math.floor(s.length * 0.9)]);
+      }
+      const scale = rateHist.length > SAMPLE_HZ * 5 ? rateP90 * 1.3 : 2.5;
+      activity = Math.min(1, Math.abs(rate) / scale);
+    } else {
+      rate = 0; activity = 0;
+    }
+  }
+
+  samples.push({ t, raw, plant, wave: bioWave, cond: espCond || 0, glitch: !connected || settleCount > 0 });
+  while (samples.length && samples[0].t < t - KEEP_S) samples.shift();
+  while (noteDots.length && noteDots[0].t < t - KEEP_S) noteDots.shift();
+  if (connected && settleCount === 0) {
+    updateLevel(plant, t);
+    detectResponse(t);
+  } else {
+    level = 0.5;
+  }
+  updateSound(1 / SAMPLE_HZ);
+  if (recording) {
+    recRows.push([
+      t.toFixed(3), new Date().toISOString(), raw.toFixed(1), plant.toFixed(2),
+      bioWave.toFixed(3), espCond !== null ? espCond.toFixed(1) : "",
+      level.toFixed(3), activity.toFixed(3), currentHz.toFixed(2), !connected ? "no_plant" : settleCount > 0 ? "settling" : ""
+    ]);
+  }
+}
+
+function detectResponse(t) {
+  const n = samples.length, back = Math.round(SAMPLE_HZ * 2);
+  if (n <= back || glitching) return;
+  const prev = samples[n - 1 - back];
+  if (!prev || prev.glitch) return;
+  const change = Math.abs(samples[n - 1].plant - prev.plant);
+  changeHist.push(change);
+  if (changeHist.length > SAMPLE_HZ * 60) changeHist.shift();
+  if (changeHist.length % 15 === 0 && changeHist.length > SAMPLE_HZ * 20) {
+    const s = changeHist.slice().sort((a, b) => a - b);
+    changeMed = s[Math.floor(s.length / 2)];
+    const dev = changeHist.map(v => Math.abs(v - changeMed)).sort((a, b) => a - b);
+    changeMad = Math.max(0.15, dev[Math.floor(dev.length / 2)]);
+  }
+  if (changeHist.length < SAMPLE_HZ * 60 || t - lastBellAt < 20) return;
+  if (change > changeMed + 6 * 1.4826 * changeMad && change > 3 * changeMed) {
+    lastBellAt = t;
+    events.push({ t, type: "response" });
+    if (recording && recRows.length) recRows[recRows.length - 1][9] = "response";
+    if ($("respOn").checked) playBell();
+  }
+}
+
+let rangeLo = -2, rangeHi = 2;
+function updateLevel(plant, t) {
+  const sliderSpan = num("range");
+  let lo, hi;
+  if ($("autoRange").checked && samples.length > SAMPLE_HZ * 3) {
+    if (samples.length % 8 === 0) {
+      const vals = [];
+      for (let i = samples.length - 1; i >= 0 && samples[i].t > t - 25; i--) if (!samples[i].glitch) vals.push(samples[i].plant);
+      if (vals.length < 15) vals.push(-0.6, 0.6);
+      vals.sort((a, b) => a - b);
+      rangeLo = vals[Math.floor(vals.length * 0.05)];
+      rangeHi = vals[Math.floor(vals.length * 0.95)];
+    }
+    lo = rangeLo; hi = rangeHi;
+    if (hi - lo < 0.6) { const mid = (hi + lo) / 2; lo = mid - 0.3; hi = mid + 0.3; }
+  } else {
+    lo = -sliderSpan / 2; hi = sliderSpan / 2;
+  }
+  level = clamp((plant - lo) / (hi - lo), 0, 1);
+}
+
+// ---------------- serial (Web Serial API)
+let port = null, reader = null, readDone = null, ws = null, wsTimer = null, wsFallbackTimer = null, pollActive = false, lastPollSeq = -1, bytesIn = 0, lastLine = "";
+const isEspHost = location.hostname && location.hostname !== "localhost" && location.hostname !== "127.0.0.1" && location.protocol !== "file:";
+const espHttpBase = isEspHost ? location.origin : "http://rootnote.local";
+let wsHost = isEspHost ? location.hostname : "192.168.4.1";
+let espDirectIp = null;
+if (isEspHost) {
+  fetch(`${espHttpBase}/status`).then(r => r.ok ? r.json() : null).then(st => {
+    if (st && st.staIp) espDirectIp = st.staIp;
+  }).catch(() => {});
+}
+
+function parseDataLine(line) {
+  if (!line) return;
+  lastLine = line.slice(0, 36);
+  const m = line.match(/(?:Raw_mV|Pin_mV):(-?[\d.]+)/) || line.match(/^(-?[\d.]+)$/);
+  const wm = line.match(/Wave_mV:(-?[\d.]+)/);
+  const cm = line.match(/Cond:(-?[\d.]+)/);
+  if (wm) espWaveMv = parseFloat(wm[1]);
+  if (cm) espCond = parseFloat(cm[1]);
+  safely("plant bio-signal", () => { if (m) addSample(parseFloat(m[1])); });
+}
+
+setInterval(() => {
+  if (port && source === "serial") setPill("srcPill", `ESP32 USB · ${(bytesIn / 1024).toFixed(1)} kB${lastLine ? " · " + lastLine : ""}`, bytesIn ? "ok" : "warn");
+  else if (source === "ws" && ws && ws.readyState === 1) {
+    setPill("srcPill", `Wi-Fi Live · ${(bytesIn / 1024).toFixed(1)} kB`, bytesIn ? "ok" : "warn");
+    if (lastSampleAt && performance.now() - lastSampleAt > 2500) {
+      // Zombie WebSocket (half-open on mobile sleep/roam): heal immediately via direct IP or HTTP /live
+      const nextHost = (wsHost === "rootnote.local" && espDirectIp) ? espDirectIp : wsHost;
+      startHttpPoll(nextHost);
+    }
+  } else if (source === "http" && pollActive) setPill("srcPill", `Wi-Fi HTTP · ${(bytesIn / 1024).toFixed(1)} kB`, bytesIn ? "ok" : "warn");
+}, 500);
+
+function resumeWifiIfNeeded() {
+  if (!isEspHost && source !== "ws" && source !== "http") return;
+  if (source === null || source === "demo" || source === "serial") return;
+  const stale = !lastSampleAt || (performance.now() - lastSampleAt > 2000);
+  if (source === "ws" && (!ws || ws.readyState > 1 || stale)) {
+    connectWs(wsHost);
+  } else if (source === "http" && !pollActive) {
+    startHttpPoll(wsHost);
+  }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) resumeWifiIfNeeded(); });
+window.addEventListener("online", resumeWifiIfNeeded);
+window.addEventListener("pageshow", resumeWifiIfNeeded);
+
+async function startHttpPoll(host) {
+  if (pollActive) return;
+  clearTimeout(wsTimer);
+  clearTimeout(wsFallbackTimer);
+  if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+  pollActive = true;
+  source = "http";
+  lastPollSeq = -1;
+  const liveUrl = (isEspHost ? location.origin : `http://${host}`) + "/live";
+  setPill("srcPill", `Wi-Fi HTTP · ${host}`, "warn");
+  while (pollActive && source === "http") {
+    const t0Req = performance.now();
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), 1500);
+    try {
+      const r = await fetch(liveUrl, { cache: "no-store", signal: ctrl.signal });
+      clearTimeout(to);
+      if (r.ok) {
+        const txt = (await r.text()).trim();
+        bytesIn += txt.length;
+        const sm = txt.match(/Seq:(\d+)/);
+        const seq = sm ? parseInt(sm[1], 10) : null;
+        if (seq === null || seq !== lastPollSeq) {
+          if (seq !== null) lastPollSeq = seq;
+          parseDataLine(txt);
+        }
+        setPill("srcPill", `Wi-Fi HTTP · ${host}`, "ok");
+      }
+    } catch (e) {
+      clearTimeout(to);
+      if (pollActive && source === "http") setPill("srcPill", "Reconnecting Wi-Fi HTTP...", "warn");
+    }
+    const elapsed = performance.now() - t0Req;
+    const waitMs = Math.max(8, 36 - elapsed);
+    await new Promise(res => setTimeout(res, waitMs));
+  }
+}
+
+function connectWs(host = wsHost || location.hostname || "192.168.4.1") {
+  wsHost = host;
+  clearTimeout(wsTimer);
+  clearTimeout(wsFallbackTimer);
+  pollActive = false;
+  if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+  stopDemo();
+  if (!samples.length) resetSignal();
+  source = "ws";
+  setPill("srcPill", `Connecting Wi-Fi (${host})...`, "warn");
+  $("connectBtn").textContent = "Disconnect";
+  let wsGotData = false;
+  const fallbackToHttp = () => {
+    if (source === "ws" && !wsGotData && !pollActive) {
+      const nextHost = (host === "rootnote.local" && espDirectIp) ? espDirectIp : host;
+      startHttpPoll(nextHost);
+    }
+  };
+  wsFallbackTimer = setTimeout(fallbackToHttp, 2200);
+  try {
+    ws = new WebSocket(`ws://${host}:81/`);
+    ws.onopen = () => { setPill("srcPill", `Wi-Fi Live · ${host}`, "ok"); };
+    ws.onmessage = ev => {
+      wsGotData = true;
+      clearTimeout(wsFallbackTimer);
+      const txt = String(ev.data || "");
+      bytesIn += txt.length;
+      txt.split(/\r?\n/).forEach(l => parseDataLine(l.trim()));
+    };
+    ws.onclose = () => {
+      if (source === "ws") {
+        if (!wsGotData) { fallbackToHttp(); return; }
+        setPill("srcPill", "Reconnecting Wi-Fi...", "warn");
+        wsTimer = setTimeout(() => connectWs((host === "rootnote.local" && espDirectIp) ? espDirectIp : host), 1200);
+      }
+    };
+    ws.onerror = () => { if (!wsGotData) fallbackToHttp(); };
+  } catch (e) {
+    fallbackToHttp();
+  }
+}
+
+function disconnectWs() {
+  clearTimeout(wsTimer);
+  clearTimeout(wsFallbackTimer);
+  pollActive = false;
+  source = null;
+  if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+  setPill("srcPill", "Not connected", "");
+  $("connectBtn").textContent = isEspHost || !("serial" in navigator) ? "Connect Wi-Fi" : "Connect ESP32";
+}
+
+async function connectSerial() {
+  if (source === "ws" || source === "http") { disconnectWs(); return; }
+  if (isEspHost || !("serial" in navigator)) { connectWs(isEspHost ? location.hostname : "192.168.4.1"); return; }
+  if (port) { await disconnectSerial(); return; }
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    await resetBoard();
+  } catch (e) {
+    port = null;
+    const msg = e.name === "NotFoundError" ? "No port picked. Choose your ESP32 COM port (CP210x)."
+              : e.name === "InvalidStateError" || /open/i.test(e.message) ? "COM port is busy. Close any other tab or Serial Monitor and try again."
+              : e.message;
+    setPill("srcPill", "Not connected", "bad");
+    alert("Connect failed: " + msg);
+    return;
+  }
+  setTimeout(async () => { if (port && !samples.length) await resetBoard(); }, 3000);
+  setTimeout(() => { if (port && !samples.length) alert(`Connected but no readings after 7 s (${bytesIn} bytes). Press EN on the ESP32 once.`); }, 7000);
+  stopDemo();
+  resetSignal();
+  source = "serial";
+  setPill("srcPill", "ESP32 connected", "ok");
+  $("connectBtn").textContent = "Disconnect";
+  readDone = readLoop();
+}
+async function resetBoard() {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  try {
+    await port.setSignals({ dataTerminalReady: false, requestToSend: true });
+    await wait(120);
+    await port.setSignals({ dataTerminalReady: false, requestToSend: false });
+  } catch (e) {}
+}
+async function readLoop() {
+  const decoder = new TextDecoderStream();
+  const closed = port.readable.pipeTo(decoder.writable).catch(() => {});
+  reader = decoder.readable.getReader();
+  let buf = "";
+  bytesIn = 0; lastLine = "";
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      bytesIn += value.length;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, i).trim();
+        buf = buf.slice(i + 1);
+        parseDataLine(line);
+      }
+    }
+  } catch (e) { console.error("serial read stopped", e); lastLine = "Read stopped: " + e.message; }
+  try { reader.releaseLock(); } catch (e) {}
+  await closed;
+}
+async function disconnectSerial() {
+  try { if (reader) await reader.cancel(); } catch (e) {}
+  try { if (readDone) await readDone; } catch (e) {}
+  try { if (port) await port.close(); } catch (e) {}
+  port = null; reader = null; readDone = null; source = null;
+  setPill("srcPill", "Not connected", "");
+  $("connectBtn").textContent = "Connect ESP32";
+}
+
+// ---------------- demo signal
+let demoTimer = null, demoT = 0, demoBumpAt = -99;
+function startDemo() {
+  if (port) return;
+  if (demoTimer) { stopDemo(); return; }
+  resetSignal();
+  source = "demo";
+  setPill("srcPill", "Demo simulation", "warn");
+  $("demoBtn").classList.add("on");
+  demoTimer = setInterval(() => {
+    demoT += 1 / SAMPLE_HZ;
+    const d = demoT - demoBumpAt;
+    const bump = d > 0 && d < 15 ? 12 * Math.exp(-d / 4) * Math.sin(d * 1.1) : 0;
+    const wave = 3.2 * Math.sin(demoT * 0.45) + 1.4 * Math.sin(demoT * 1.1 + 0.8) + 0.6 * Math.cos(demoT * 2.1);
+    espWaveMv = wave + bump * 0.25;
+    espCond = 610 + 14 * Math.sin(demoT * 0.22);
+    addSample(1120 + wave * 2.2 + (Math.random() - 0.5) * 1.2 + bump);
+  }, 1000 / SAMPLE_HZ);
+}
+function stopDemo() {
+  if (!demoTimer) return;
+  clearInterval(demoTimer); demoTimer = null; source = null;
+  $("demoBtn").classList.remove("on");
+  setPill("srcPill", "Not connected", "");
+}
+function resetSignal() {
+  samples.length = 0; noteDots.length = 0; t0 = null; smooth = null; rate = 0; activity = 0; level = 0.5; rangeLo = -2; rangeHi = 2;
+  espWaveMv = espCond = condSmooth = condBase = null; bioWave = 0;
+  if (typeof PW !== "undefined") PW.reset();
+  events.length = 0;
+  wasConnected = false; settleCount = 0; glitchUntil = -1; glitching = false;
+  lowCount = 0; noContact = false;
+  rateHist.length = 0; changeHist.length = 0; lastBellAt = -99;
+}
+
+// ---------------- events and recording
+let recording = false, recRows = [], recStart = null;
+let evShiftUntil = 0, evLightUntil = 0;
+function markEvent(type) {
+  const now = performance.now();
+  if (type === "water") { evShiftUntil = now + 30000; demoBumpAt = demoT; }
+  if (type === "light") { evLightUntil = now + 30000; }
+  if (!samples.length) return;
+  const t = samples[samples.length - 1].t;
+  events.push({ t, type });
+  if (recording && recRows.length) recRows[recRows.length - 1][9] = type;
+}
+function toggleRecording() {
+  if (!recording) {
+    if (!samples.length) { alert("Connect the ESP32 (or start Demo) first."); return; }
+    recording = true; recRows = []; recStart = performance.now();
+    $("recBtn").textContent = "Stop recording";
+    $("recBtn").classList.add("on");
+  } else {
+    recording = false;
+    $("recBtn").textContent = "Start recording";
+    $("recBtn").classList.remove("on");
+    saveCsv();
+  }
+}
+function saveCsv() {
+  if (!recRows.length) { alert("Nothing recorded yet."); return; }
+  const clean = s => (s || "unknown").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+  const name = `${stamp}_${clean($("plantName").value)}_${clean($("stage").value)}_run${$("runNo").value}${source === "demo" ? "_demo" : ""}.csv`;
+  const header = [
+    `# plant=${$("plantName").value}`, `# stage=${$("stage").value}`, `# run=${$("runNo").value}`,
+    `# source=${source}`, `# instrument=${$("stringStyle").value}`, `# root=${num("root")}`,
+    "t_s,pc_time,raw_mv,plant_mv,bio_wave_mv,cond_mv,level,activity,freq_hz,event"
+  ];
+  const blob = new Blob([header.concat(recRows.map(r => r.join(","))).join("\n") + "\n"], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  $("runNo").value = Number($("runNo").value) + 1;
+}
+
+// ---------------- audio (Autonomous StringSynth + Multi-Genre Rootnote Engine)
+let ac = null, master = null, dry = null, wet = null, tone = null, bellBus = null, stringBus = null, padOscs = [], padGains = [];
+let currentHz = 0, shimPhase = 0;
+
+const StringSynth = (() => {
+  const active = [];
+  function prune(now) {
+    for (let i = active.length - 1; i >= 0; i--) if (active[i].endAt <= now) active.splice(i, 1);
+  }
+  function fadeGain(vg, t, tc, nodes) {
+    try {
+      if (vg.gain.cancelAndHoldAtTime) vg.gain.cancelAndHoldAtTime(t);
+      else {
+        const cur = vg.gain.value;
+        vg.gain.cancelScheduledValues(t);
+        vg.gain.setValueAtTime(Math.max(0.0001, cur), t);
+      }
+    } catch (e) { vg.gain.cancelScheduledValues(t); }
+    vg.gain.setTargetAtTime(0.0001, t, tc);
+    const stopAt = t + tc * 5.5;
+    nodes.forEach(n => { try { n.stop(stopAt); } catch (e) {} });
+  }
+  function makePluckBuffer(freq, style) {
+    const sr = ac.sampleRate;
+    const dur = style === "harp" ? 1.75 : style === "sitar" ? 1.55 : style === "pizz" ? 0.65 : style === "koto" ? 1.35 : 1.55;
+    const len = Math.floor(sr * dur);
+    const buf = ac.createBuffer(1, len, sr);
+    const d = buf.getChannelData(0);
+    const period = Math.max(4, sr / Math.max(55, freq));
+    const N = Math.floor(period), frac = period - N;
+    const damp = style === "harp" ? 0.9972 : style === "sitar" ? 0.9960 : style === "pizz" ? 0.985 : style === "koto" ? 0.9935 : 0.9948;
+    const bright = style === "harp" ? 0.50 : style === "sitar" ? 0.58 : style === "pizz" ? 0.30 : style === "koto" ? 0.54 : 0.40;
+    // Smooth warm excitation + Karplus-Strong warmup passes so note onset has zero raw white-noise scratch
+    let lp = 0;
+    const excCut = style === "sitar" || style === "koto" ? 0.42 : style === "pizz" ? 0.24 : 0.30;
+    const seed = new Float32Array(N + 2);
+    for (let i = 0; i <= N + 1; i++) {
+      const wn = Math.random() * 2 - 1;
+      lp += excCut * (wn - lp);
+      const win = Math.sin(Math.PI * i / (N + 1));
+      const fund = (style === "pizz" ? 0.42 : 0.34) * Math.sin(2 * Math.PI * i / period);
+      seed[i] = Math.max(-0.9, Math.min(0.9, lp * 0.52 * win + fund));
+    }
+    let warmPrev = seed[0];
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i <= N + 1; i++) {
+        const cur = seed[i];
+        seed[i] = 0.5 * cur + 0.5 * warmPrev;
+        warmPrev = cur;
+      }
+    }
+    for (let i = 0; i <= N + 1 && i < len; i++) d[i] = seed[i];
+
+    let prev = d[0], dc = 0;
+    for (let i = N + 2; i < len; i++) {
+      const i1 = i - N, i2 = i - N - 1;
+      const delayed = d[i1] + frac * (d[i2] - d[i1]);
+      let out = damp * (bright * delayed + (1 - bright) * prev);
+      if (style === "sitar") out = Math.tanh(out * 1.12) * 0.94;
+      prev = delayed;
+      dc += 0.002 * (out - dc);
+      d[i] = out - dc;
+    }
+    const fi = Math.min(len, Math.floor(sr * 0.008));
+    for (let i = 0; i < fi; i++) d[i] *= 0.5 * (1 - Math.cos(Math.PI * i / fi));
+    const fo = Math.min(len, Math.floor(sr * 0.08));
+    for (let i = 0; i < fo; i++) d[len - 1 - i] *= i / fo;
+    return { buf, dur };
+  }
+  function pushVoice(endAt, vg, nodes, defaultTc = 0.11) {
+    active.push({ endAt, fade(t, tc = defaultTc) { fadeGain(vg, t, tc, nodes); } });
+  }
+  function play(freq, vel = 0.8, style = "guitar") {
+    if (!ac || !stringBus || !Number.isFinite(freq) || freq <= 20) return;
+    const now = ac.currentTime;
+    prune(now);
+    const monoStyle = style === "acid" || style === "chiptune";
+    const maxVoices = monoStyle ? 1 : 3;
+    while (active.length >= maxVoices) { const old = active.shift(); old.fade(now, monoStyle ? 0.035 : 0.11); }
+    const vg = ac.createGain();
+    const vol = (num("vol") / 100) * (0.55 + 0.45 * vel);
+    const br = num("shimmer") / 100;
+    vg.connect(stringBus);
+
+    if (style === "bowed") {
+      const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1600 + 1800 * vel + 1600 * br; f.Q.value = 1.6;
+      const lfo = ac.createOscillator(), lfoG = ac.createGain();
+      lfo.frequency.value = 5.2; lfoG.gain.value = freq * 0.0035; lfo.connect(lfoG);
+      const os = [-6, 0, 6].map((cents, idx) => {
+        const o = ac.createOscillator();
+        o.type = idx === 1 ? "triangle" : "sawtooth";
+        o.frequency.value = freq; o.detune.value = cents;
+        lfoG.connect(o.frequency); o.connect(f); o.start(now);
+        return o;
+      });
+      f.connect(vg);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime(0.18 * vol, now + 0.11);
+      vg.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+      lfo.start(now);
+      const stopAt = now + 2.45;
+      os.forEach(o => o.stop(stopAt)); lfo.stop(stopAt);
+      pushVoice(stopAt, vg, [...os, lfo], 0.12);
+    } else if (style === "synthwave") {
+      const f = ac.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 3.2;
+      const peakCut = Math.min(11000, freq * (4.5 + 5 * br + 3 * vel));
+      f.frequency.setValueAtTime(Math.max(250, freq * 1.4), now);
+      f.frequency.exponentialRampToValueAtTime(peakCut, now + 0.025);
+      f.frequency.exponentialRampToValueAtTime(Math.max(320, freq * (2.0 + 1.5 * br)), now + 0.65);
+      const lfo = ac.createOscillator(), lfoG = ac.createGain();
+      lfo.frequency.value = 4.6; lfoG.gain.value = freq * 0.0025; lfo.connect(lfoG);
+      const os = [-11, 0, 11].map((cents, i) => {
+        const o = ac.createOscillator();
+        o.type = i === 1 ? "square" : "sawtooth";
+        o.frequency.value = i === 1 ? freq * 0.5 : freq;
+        o.detune.value = cents;
+        lfoG.connect(o.frequency); o.connect(f); o.start(now);
+        return o;
+      });
+      f.connect(vg);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime(0.2 * vol, now + 0.015);
+      vg.gain.setTargetAtTime(0.14 * vol, now + 0.05, 0.25);
+      vg.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
+      lfo.start(now);
+      const stopAt = now + 2.4;
+      os.forEach(o => o.stop(stopAt)); lfo.stop(stopAt);
+      pushVoice(stopAt, vg, [...os, lfo], 0.1);
+    } else if (style === "lofi") {
+      const car = ac.createOscillator(), sub = ac.createOscillator(), mod = ac.createOscillator(), tine = ac.createOscillator();
+      const modG = ac.createGain(), tineG = ac.createGain(), lfo = ac.createOscillator(), lfoG = ac.createGain();
+      const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1800 + 2200 * br; f.Q.value = 0.8;
+      car.type = "sine"; car.frequency.value = freq;
+      sub.type = "triangle"; sub.frequency.value = freq; sub.detune.value = 4;
+      mod.type = "sine"; mod.frequency.value = freq * 2;
+      modG.gain.setValueAtTime(freq * (0.9 + 1.2 * vel), now);
+      modG.gain.exponentialRampToValueAtTime(freq * 0.04, now + 0.35);
+      tine.type = "sine"; tine.frequency.value = freq * 7;
+      tineG.gain.setValueAtTime(0.06 * vol, now);
+      tineG.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+      lfo.frequency.value = 2.1; lfoG.gain.value = freq * 0.003;
+      lfo.connect(lfoG); lfoG.connect(car.frequency); lfoG.connect(sub.frequency);
+      mod.connect(modG); modG.connect(car.frequency);
+      car.connect(f); sub.connect(f); tine.connect(tineG); tineG.connect(f);
+      f.connect(vg);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime(0.45 * vol, now + 0.008);
+      vg.gain.exponentialRampToValueAtTime(0.0001, now + 2.0);
+      [car, sub, mod, tine, lfo].forEach(o => o.start(now));
+      const stopAt = now + 2.05;
+      [car, sub, mod, tine, lfo].forEach(o => o.stop(stopAt));
+      pushVoice(stopAt, vg, [car, sub, mod, tine, lfo], 0.11);
+    } else if (style === "acid") {
+      const f0 = freq * 0.5;
+      const o = ac.createOscillator(), sub = ac.createOscillator();
+      o.type = "sawtooth"; o.frequency.value = f0;
+      sub.type = "square"; sub.frequency.value = f0; sub.detune.value = -5;
+      const f = ac.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 9.5 + 5 * vel;
+      const envHi = Math.min(9000, f0 * (6 + 8 * vel + 6 * br));
+      f.frequency.setValueAtTime(Math.max(120, f0 * 1.2), now);
+      f.frequency.exponentialRampToValueAtTime(envHi, now + 0.02);
+      f.frequency.exponentialRampToValueAtTime(Math.max(110, f0 * 1.15), now + 0.42);
+      const subG = ac.createGain(); subG.gain.value = 0.45;
+      o.connect(f); sub.connect(subG); subG.connect(f); f.connect(vg);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime(0.28 * vol, now + 0.006);
+      vg.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+      o.start(now); sub.start(now);
+      const stopAt = now + 0.75;
+      o.stop(stopAt); sub.stop(stopAt);
+      pushVoice(stopAt, vg, [o, sub], 0.04);
+    } else if (style === "ambient") {
+      const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1400 + 3600 * br; f.Q.value = 0.7;
+      const specs = [[1, 0, "sine", 0.45], [1, 8, "triangle", 0.25], [1.5, -5, "sine", 0.22], [2, 5, "sine", 0.16]];
+      const os = specs.map(([mult, cents, type, amp]) => {
+        const o = ac.createOscillator(), og = ac.createGain();
+        o.type = type; o.frequency.value = freq * mult; o.detune.value = cents;
+        og.gain.value = amp; o.connect(og); og.connect(f); o.start(now);
+        return o;
+      });
+      f.connect(vg);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime(0.32 * vol, now + 0.26);
+      vg.gain.exponentialRampToValueAtTime(0.0001, now + 3.1);
+      const stopAt = now + 3.15;
+      os.forEach(o => o.stop(stopAt));
+      pushVoice(stopAt, vg, os, 0.18);
+    } else if (style === "chiptune") {
+      const o1 = ac.createOscillator(), o2 = ac.createOscillator(), g2 = ac.createGain();
+      o1.type = "square"; o2.type = "triangle";
+      o1.frequency.setValueAtTime(freq * 1.5, now);
+      o1.frequency.setValueAtTime(freq, now + 0.025);
+      o2.frequency.value = freq * 0.5;
+      g2.gain.value = 0.6;
+      const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 3200 + 4800 * br;
+      o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(vg);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime(0.18 * vol, now + 0.004);
+      vg.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
+      o1.start(now); o2.start(now);
+      const stopAt = now + 0.55;
+      o1.stop(stopAt); o2.stop(stopAt);
+      pushVoice(stopAt, vg, [o1, o2], 0.03);
+    } else if (style === "pluck") {
+      const car = ac.createOscillator(), mod = ac.createOscillator(), modG = ac.createGain();
+      const body = ac.createOscillator(), bodyG = ac.createGain();
+      car.type = "sine"; car.frequency.value = freq;
+      mod.type = "triangle"; mod.frequency.value = freq * 2;
+      modG.gain.setValueAtTime(freq * (2.6 + 2.0 * br), now);
+      modG.gain.exponentialRampToValueAtTime(freq * 0.05, now + 0.16);
+      body.type = "sawtooth"; body.frequency.value = freq; body.detune.value = 5;
+      const f = ac.createBiquadFilter(); f.type = "lowpass";
+      f.frequency.setValueAtTime(Math.min(10000, freq * (5 + 4 * br)), now);
+      f.frequency.exponentialRampToValueAtTime(Math.max(300, freq * 1.3), now + 0.28);
+      bodyG.gain.value = 0.22;
+      mod.connect(modG); modG.connect(car.frequency);
+      car.connect(f); body.connect(bodyG); bodyG.connect(f); f.connect(vg);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime(0.55 * vol, now + 0.004);
+      vg.gain.exponentialRampToValueAtTime(0.0001, now + 0.92);
+      [car, mod, body].forEach(o => o.start(now));
+      const stopAt = now + 0.95;
+      [car, mod, body].forEach(o => o.stop(stopAt));
+      pushVoice(stopAt, vg, [car, mod, body], 0.08);
+    } else if (style === "guitar12") {
+      const { buf, dur } = makePluckBuffer(freq, "guitar");
+      const course2Freq = freq <= 440 ? freq * 2 : freq;
+      const { buf: buf2, dur: dur2 } = makePluckBuffer(course2Freq, "harp");
+      const s1 = ac.createBufferSource(); s1.buffer = buf;
+      const s2 = ac.createBufferSource(); s2.buffer = buf2; s2.playbackRate.value = 1.0022;
+      const g1 = ac.createGain(); g1.gain.value = 0.72;
+      const g2 = ac.createGain(); g2.gain.value = 0.42;
+      const body = ac.createBiquadFilter(); body.type = "lowpass"; body.frequency.value = 3400 + 2600 * br; body.Q.value = 0.8;
+      s1.connect(g1); g1.connect(body); s2.connect(g2); g2.connect(body); body.connect(vg);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime(0.82 * vol, now + 0.008);
+      s1.start(now); s2.start(now + 0.006);
+      const stopAt = now + Math.max(dur, dur2 + 0.01);
+      s1.stop(now + dur); s2.stop(stopAt);
+      pushVoice(stopAt, vg, [s1, s2], 0.13);
+    } else {
+      const { buf, dur } = makePluckBuffer(freq, style);
+      const src = ac.createBufferSource(); src.buffer = buf;
+      if (style === "koto") {
+        src.playbackRate.setValueAtTime(1.045, now);
+        src.playbackRate.exponentialRampToValueAtTime(1.0, now + 0.085);
+      }
+      const body = ac.createBiquadFilter();
+      body.type = "lowpass";
+      body.frequency.value = (style === "guitar" ? 3000 : style === "pizz" ? 2400 : 4200) + 1800 * br;
+      body.Q.value = style === "pizz" ? 1.2 : 0.85;
+      const warm = ac.createBiquadFilter();
+      warm.type = "peaking"; warm.frequency.value = style === "pizz" ? 380 : style === "koto" ? 680 : 240;
+      warm.gain.value = style === "pizz" ? 3.5 : 2.8; warm.Q.value = 1.2;
+      src.connect(warm); warm.connect(body); body.connect(vg);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime((style === "pizz" ? 0.88 : 0.82) * vol, now + 0.008);
+      src.start(now);
+      const stopAt = now + dur;
+      src.stop(stopAt);
+      pushVoice(stopAt, vg, [src], style === "pizz" ? 0.08 : 0.14);
+    }
+  }
+  function releaseAll() {
+    if (!ac) return;
+    const now = ac.currentTime;
+    while (active.length) { const v = active.pop(); v.fade(now, 0.11); }
+  }
+  return { play, releaseAll };
+})();
+
+const SCALES = {
+  pentaMinor: [0, 3, 5, 7, 10], pentaMajor: [0, 2, 4, 7, 9], minor: [0, 2, 3, 5, 7, 8, 10],
+  major: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], bhairav: [0, 1, 4, 5, 7, 8, 11]
+};
+
+function playBell() {
+  if (!ac) return;
+  const now = ac.currentTime, f = mtof(num("root") + 36);
+  [[1, 0.5], [2.76, 0.25], [5.4, 0.12], [8.93, 0.06]].forEach(([ratio, a]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = f * ratio;
+    g.gain.setValueAtTime(0, now);
+    g.gain.linearRampToValueAtTime(a * num("vol") / 100, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 4 / Math.sqrt(ratio));
+    o.connect(g); g.connect(bellBus); o.start(now); o.stop(now + 5);
+  });
+}
+
+function buildImpulse(ctx, seconds) {
+  const len = Math.floor(ctx.sampleRate * seconds), buf = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    let lp1 = 0, lp2 = 0;
+    for (let i = 0; i < len; i++) {
+      const wn = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8);
+      lp1 += 0.16 * (wn - lp1);
+      lp2 += 0.16 * (lp1 - lp2);
+      d[i] = lp2;
+    }
+  }
+  return buf;
+}
+
+function startSound() {
+  if (ac) {
+    StringSynth.releaseAll();
+    ac.close(); ac = null; padOscs = []; padGains = [];
+    $("soundBtn").textContent = "Listen"; $("soundBtn").classList.remove("on");
+    return;
+  }
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  ac = new AudioCtx({ latencyHint: "playback" });
+  if (ac.state === "suspended") ac.resume();
+  master = ac.createGain(); master.gain.value = 0;
+  const comp = ac.createDynamicsCompressor();
+  comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4; comp.attack.value = 0.008; comp.release.value = 0.22;
+  const outTrim = ac.createGain(); outTrim.gain.value = 0.78;
+  dry = ac.createGain(); wet = ac.createGain();
+  const verb = ac.createConvolver(); verb.buffer = buildImpulse(ac, 1.5);
+  tone = ac.createBiquadFilter(); tone.type = "lowpass"; tone.frequency.value = 1800; tone.Q.value = 0.7;
+  bellBus = ac.createGain();
+  stringBus = ac.createGain(); stringBus.gain.value = 0.85;
+  const strDelay = ac.createDelay(1.0); strDelay.delayTime.value = 0.29;
+  const strFb = ac.createGain(); strFb.gain.value = 0.22;
+  const strDelayWet = ac.createGain(); strDelayWet.gain.value = 0.24;
+  strDelay.connect(strFb); strFb.connect(strDelay); strDelay.connect(strDelayWet);
+  stringBus.connect(dry); stringBus.connect(verb); stringBus.connect(strDelay);
+  strDelayWet.connect(dry); strDelayWet.connect(verb);
+  master.connect(tone); tone.connect(dry); tone.connect(verb);
+  bellBus.connect(dry); bellBus.connect(verb); verb.connect(wet);
+  dry.connect(comp); wet.connect(comp); comp.connect(outTrim); outTrim.connect(ac.destination);
+
+  for (let i = 0; i < 4; i++) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; g.gain.value = 0; o.connect(g); g.connect(master); o.start();
+    padOscs.push(o); padGains.push(g);
+  }
+  master.gain.setTargetAtTime(num("vol") / 100 * 0.4, ac.currentTime, 0.4);
+  $("soundBtn").textContent = "Silence"; $("soundBtn").classList.add("on");
+  updateSound(0);
+}
+
+const NOTE = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const noteName = n => NOTE[n % 12] + (Math.floor(n / 12) - 1);
+const mtof = n => 440 * Math.pow(2, (n - 69) / 12);
+
+let bars = new Array(8).fill(0);
+
+// Autonomous Bio-Wave Engine
+const PW = (() => {
+  const stepHist = [];
+  let cursor = null, prevW = null, prevSlope = 0, lastAt = 0, deg = null, noteCount = 0;
+  let slowLvl = 0.5, padSemis = 0, lastNote = "-", lastKind = "listening", lastMed = 0.08;
+
+  function reset() {
+    stepHist.length = 0; cursor = prevW = null; prevSlope = 0; lastAt = 0;
+    deg = null; noteCount = 0; slowLvl = 0.5; padSemis = 0; lastNote = "-"; lastKind = "listening";
+    bars.fill(0);
+  }
+
+  function step(pnow, dt, baseRoot, sc, fresh) {
+    const L = sc.length, steps = L * 2 + 1;
+    slowLvl += Math.min(1, dt * 0.14) * (level - slowLvl);
+    const chordCands = [0, sc[Math.min(2, L - 1)], sc[Math.min(3, L - 1)], sc[Math.min(4, L - 1)]];
+    padSemis = chordCands[Math.min(chordCands.length - 1, Math.floor(slowLvl * chordCands.length))];
+
+    if (prevW === null) { prevW = bioWave; cursor = bioWave; }
+    const dW = bioWave - prevW;
+    const slope = bioWave - prevW;
+    prevW = bioWave;
+
+    if (!glitching) {
+      stepHist.push(Math.abs(dW));
+      if (stepHist.length > SAMPLE_HZ * 8) stepHist.shift();
+    }
+    let med = lastMed;
+    if (stepHist.length > 20 && stepHist.length % 8 === 0) {
+      const s = stepHist.slice().sort((a, b) => a - b);
+      med = Math.max(0.015, s[Math.floor(s.length * 0.5)]);
+      lastMed = med;
+    }
+
+    const sens = num("waveSens") / 100;
+    const stepThr = clamp(med * (7.8 - 4.8 * sens), 0.22, 6.0);
+    const style = $("stringStyle").value;
+    const isSustained = style === "bowed" || style === "ambient" || style === "synthwave";
+    const minGapMs = isSustained
+      ? Math.max(380, 1020 - activity * 440 - sens * 160)
+      : Math.max(280, 920 - activity * 480 - sens * 180);
+    const maxCalmGapMs = isSustained ? (3800 - sens * 1400) : (3400 - sens * 1500);
+
+    const excursion = bioWave - cursor;
+    const turned = prevSlope !== 0 && slope !== 0 && (prevSlope * slope < 0) && Math.abs(excursion) >= stepThr * 0.55;
+    const stepped = Math.abs(excursion) >= stepThr;
+    const calmPulse = $("calmPulseOn").checked && (pnow - lastAt) > maxCalmGapMs;
+    if (Math.abs(slope) > 0.002) prevSlope = slope;
+
+    const centerDeg = Math.round(level * (steps - 1));
+    if (deg === null) deg = centerDeg;
+
+    if (ac && fresh && !noContact && settleCount === 0 && (pnow - lastAt >= minGapMs) && (stepped || turned || calmPulse)) {
+      lastAt = pnow;
+      noteCount++;
+      lastKind = stepped ? "bio wave step" : turned ? "wave crest" : "idle pulse";
+
+      const dir = excursion >= 0 ? 1 : -1;
+      const leap = Math.abs(excursion) > stepThr * 2.2 ? 2 : 1;
+      if (calmPulse && !stepped && !turned) {
+        deg += deg < centerDeg ? 1 : deg > centerDeg ? -1 : (noteCount % 2 === 0 ? 1 : -1);
+      } else {
+        deg += dir * leap;
+        if (Math.abs(deg - centerDeg) > L) deg += deg > centerDeg ? -2 : 2;
+      }
+      deg = clamp(deg, 0, steps - 1);
+      cursor = bioWave;
+
+      const semis = 12 * Math.floor(deg / L) + sc[deg % L];
+      const hz = baseRoot * 4 * Math.pow(2, semis / 12);
+      currentHz = hz;
+
+      const vel = clamp(0.45 + activity * 0.45 + (turned ? 0.1 : 0) - (calmPulse ? 0.12 : 0), 0.32, 0.98);
+      StringSynth.play(hz, vel, style);
+      pulseUIOnNote(vel);
+
+      if ($("harmOn").checked && (turned || activity > 0.3) && noteCount % 3 === 0) {
+        const hDeg = clamp(deg + (deg > L ? -2 : 2), 0, steps - 1);
+        const hSemis = 12 * Math.floor(hDeg / L) + sc[hDeg % L];
+        const hHz = baseRoot * 2 * Math.pow(2, hSemis / 12);
+        const harmStyle = (style === "guitar" || style === "guitar12") ? "bowed"
+                        : (style === "koto" || style === "sitar") ? "harp"
+                        : (style === "acid" || style === "chiptune") ? "lofi" : style;
+        StringSynth.play(hHz, vel * 0.58, harmStyle);
+      }
+
+      const barIdx = deg % 8;
+      bars[barIdx] = Math.min(1, bars[barIdx] + vel);
+      const midi = Math.round(69 + 12 * Math.log2(hz / 440));
+      lastNote = noteName(midi);
+      if (samples.length) noteDots.push({ t: samples[samples.length - 1].t, plant: samples[samples.length - 1].plant, wave: bioWave, born: pnow });
+    }
+
+    const padRoot = baseRoot * Math.pow(2, padSemis / 12);
+    return { padRoot, padFifth: padRoot * 1.5, padOct: padRoot * 2, padThird: padRoot * Math.pow(2, sc[Math.min(2, L - 1)] / 12) };
+  }
+  return { reset, step, get lastNote() { return lastNote; }, get lastKind() { return lastKind; } };
+})();
+
+function updateSound(dt) {
+  const pnow = performance.now();
+  const evShift = pnow < evShiftUntil ? 2 : 0;
+  const fresh = performance.now() - lastSampleAt < 500;
+  const shim = num("shimmer") / 100;
+  shimPhase += dt * (2.5 + 4 * activity);
+  for (let i = 0; i < 8; i++) bars[i] *= Math.exp(-dt * 2.4);
+
+  const sc = pnow < evLightUntil ? SCALES.pentaMajor : SCALES[$("scaleSel").value];
+  const baseRoot = mtof(num("root") + evShift);
+  const pw = PW.step(pnow, dt, baseRoot, sc, fresh);
+
+  if (!ac) return;
+  const now = ac.currentTime;
+  const padGain = $("padOn").checked && fresh && !noContact ? (num("vol") / 100) : 0;
+  const padFreqs = [pw.padRoot, pw.padFifth, pw.padOct, pw.padThird * 2];
+  const padWeights = [0.22, 0.14, 0.08 * (0.4 + activity), 0.06 * shim];
+  for (let i = 0; i < 4; i++) {
+    padOscs[i].frequency.setTargetAtTime(padFreqs[i], now, 0.08);
+    padGains[i].gain.setTargetAtTime(padGain * padWeights[i], now, 0.12);
+  }
+  const sp = num("space") / 100;
+  dry.gain.setTargetAtTime(1 - sp * 0.45, now, 0.1);
+  wet.gain.setTargetAtTime(sp * 0.65, now, 0.1);
+  master.gain.setTargetAtTime(num("vol") / 100 * (0.28 + 0.22 * activity), now, 0.2);
+  tone.frequency.setTargetAtTime(1600 + (900 + 4500 * shim) * Math.pow(activity, 1.2), now, 0.35);
+}
+
+// ---------------- drawing (minimal botanical oscilloscope)
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function prep(c) {
+  const r = c.getBoundingClientRect(), d = devicePixelRatio || 1;
+  if (c.width !== Math.round(r.width * d) || c.height !== Math.round(r.height * d)) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); }
+  const x = c.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0); return [x, r.width, r.height];
+}
+function drawSignal() {
+  const [x, w, h] = prep($("sig"));
+  x.clearRect(0, 0, w, h);
+
+  // Subtle architectural hairline grid
+  x.strokeStyle = "rgba(255,255,255,0.035)";
+  x.lineWidth = 1;
+  for (let gx = 1; gx < 6; gx++) {
+    const px = Math.round(w * gx / 6) + 0.5;
+    x.beginPath(); x.moveTo(px, 0); x.lineTo(px, h); x.stroke();
+  }
+  for (let gy = 1; gy < 4; gy++) {
+    const py = Math.round(h * gy / 4) + 0.5;
+    x.beginPath(); x.moveTo(0, py); x.lineTo(w, py); x.stroke();
+  }
+
+  if (!samples.length) {
+    x.fillStyle = css("--muted"); x.font = "12px " + css("--mono");
+    x.fillText("Connect ESP32 or start Demo to stream bio-electrical telemetry", 14, h / 2 + 4);
+    $("scaleLbl").textContent = "Waiting for signal stream"; return;
+  }
+  const win = num("winSel"), view = $("viewSel").value;
+  const tEnd = samples[samples.length - 1].t, tStart = tEnd - win;
+  const key = view === "raw" ? "raw" : view === "wave" ? "wave" : "plant";
+  let lo = Infinity, hi = -Infinity;
+  for (const s of samples) if (s.t >= tStart) { lo = Math.min(lo, s[key]); hi = Math.max(hi, s[key]); }
+  const pad = noContact && view !== "raw" ? 2.0 : Math.max(view === "raw" ? 2 : 0.25, (hi - lo) * 0.14);
+  lo -= pad; hi += pad;
+  const X = t => (t - tStart) / win * w, Y = v => h - 10 - (v - lo) / (hi - lo) * (h - 20);
+
+  if (view !== "raw" && lo < 0 && hi > 0) {
+    x.strokeStyle = "rgba(255,255,255,0.1)";
+    x.beginPath(); x.moveTo(0, Y(0)); x.lineTo(w, Y(0)); x.stroke();
+  }
+
+  // Disconnected shading
+  x.fillStyle = "rgba(224,108,83,0.08)";
+  for (const s of samples) if (s.glitch && s.t >= tStart) x.fillRect(X(s.t), 0, Math.max(1, w / (win * SAMPLE_HZ) + 0.5), h);
+
+  // Events
+  x.strokeStyle = css("--red"); x.setLineDash([3, 4]); x.font = "10.5px " + css("--mono"); x.fillStyle = css("--red");
+  for (const e of events) if (e.t >= tStart) {
+    const ex = X(e.t);
+    x.beginPath(); x.moveTo(ex, 0); x.lineTo(ex, h); x.stroke();
+    x.fillText(e.type.toUpperCase(), ex + 5, 14);
+  }
+  x.setLineDash([]);
+
+  // Soft misty wash + fluid organic spline curve with bioluminescent moss aura
+  const pts = [];
+  for (const s of samples) if (s.t >= tStart) pts.push([X(s.t), Y(s[key])]);
+  if (pts.length > 1) {
+    const traceSpline = () => {
+      x.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
+        const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
+        x.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+      }
+      const last = pts[pts.length - 1];
+      x.lineTo(last[0], last[1]);
+    };
+
+    const grad = x.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, "rgba(120, 220, 166, 0.20)");
+    grad.addColorStop(0.65, "rgba(120, 220, 166, 0.05)");
+    grad.addColorStop(1, "rgba(4, 7, 6, 0.0)");
+    x.fillStyle = grad;
+    x.beginPath();
+    x.moveTo(pts[0][0], h);
+    x.lineTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
+      const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
+      x.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+    }
+    const last = pts[pts.length - 1];
+    x.lineTo(last[0], last[1]);
+    x.lineTo(last[0], h);
+    x.closePath();
+    x.fill();
+
+    // Outer bioluminescent aura
+    x.strokeStyle = "rgba(120, 220, 166, 0.22)";
+    x.lineWidth = 6.5;
+    x.lineCap = "round";
+    x.lineJoin = "round";
+    x.beginPath();
+    traceSpline();
+    x.stroke();
+
+    // Luminous inner botanical filament
+    x.strokeStyle = css("--accent");
+    x.lineWidth = 2.0;
+    x.beginPath();
+    traceSpline();
+    x.stroke();
+
+    // Living spore tip at latest point
+    x.fillStyle = "#d4f7e2";
+    x.beginPath();
+    x.arc(last[0], last[1], 3.2, 0, Math.PI * 2);
+    x.fill();
+    x.lineWidth = 1;
+  }
+
+  // Triggered note markers with fresh bioluminescent spore ripple
+  if (view !== "raw") {
+    const pnow = performance.now();
+    for (const d of noteDots) if (d.t >= tStart) {
+      const dx = X(d.t), dy = Y(view === "wave" ? d.wave : d.plant);
+      const age = (pnow - (d.born || 0)) / 1000;
+      if (age < 0.85) {
+        x.strokeStyle = `rgba(158, 217, 182, ${(1 - age / 0.85) * 0.72})`;
+        x.beginPath(); x.arc(dx, dy, 3 + age * 16, 0, Math.PI * 2); x.stroke();
+      }
+      x.fillStyle = css("--accent");
+      x.beginPath(); x.arc(dx, dy, 2.5, 0, Math.PI * 2); x.fill();
+    }
+  }
+  const lastRawV = samples[samples.length - 1].raw;
+  const scaleStr = `${view === "raw" ? "Pin voltage" : view === "wave" ? "Bio-wave" : "Drift"}: ${lo.toFixed(2)} .. ${hi.toFixed(2)} mV  ·  Pin ${Math.round(lastRawV)} mV`;
+  if ($("scaleLbl").textContent !== scaleStr) $("scaleLbl").textContent = scaleStr;
+}
+
+function drawHarmonics() {
+  const [x, w, h] = prep($("harm"));
+  x.clearRect(0, 0, w, h);
+  const bw = w / 8;
+  x.font = "10px " + css("--mono"); x.textAlign = "center";
+  for (let i = 0; i < 8; i++) {
+    const val = Math.max(bars[i], $("padOn").checked && ac && !noContact && i < 4 ? (0.12 + 0.08 * activity) : 0);
+    const bh = Math.min(1, val) * (h - 22);
+    const bx = i * bw + 4, barW = bw - 8;
+    x.fillStyle = "rgba(180,226,200,0.04)";
+    x.fillRect(bx, 4, barW, h - 20);
+    x.fillStyle = val > 0.3 ? css("--accent") : "rgba(120, 220, 166, 0.42)";
+    x.fillRect(bx, h - 16 - bh, barW, bh);
+    x.fillStyle = css("--muted"); x.fillText("d" + (i + 1), i * bw + bw / 2, h - 2);
+  }
+  x.textAlign = "left";
+  const lbl = $("harmLbl");
+  let nextCls = "hero-sub", nextTxt = "Translating living botanical potential & conductance into quiet organic soundscapes.";
+  if (ac && noContact) {
+    nextTxt = "No plant connected — sound paused until both electrodes bridge the plant.";
+  } else if (ac) {
+    nextCls = "hero-sub shiny";
+    nextTxt = `${$("stringStyle").selectedOptions[0].text} · ${$("scaleSel").selectedOptions[0].text} (${noteName(num("root") + 24)}) · ${PW.lastNote} via ${PW.lastKind}`;
+  }
+  if (lbl.className !== nextCls) lbl.className = nextCls;
+  if (lbl.textContent !== nextTxt) lbl.textContent = nextTxt;
+  const st = $("activeStatePill");
+  if (!ac) setPill("activeStatePill", "Standby", "");
+  else if (noContact) setPill("activeStatePill", "No Plant", "bad");
+  else setPill("activeStatePill", PW.lastKind, "ok");
+}
+
+function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+
+function updateTiles() {
+  if (!samples.length) return;
+  const s = samples[samples.length - 1];
+  setText($("pinV"), s.raw.toFixed(0) + " mV");
+  setText($("plantV"), (s.plant >= 0 ? "+" : "") + s.plant.toFixed(1) + " mV");
+  setText($("bioV"), `${bioWave >= 0 ? "+" : ""}${bioWave.toFixed(2)} / ${espCond !== null ? Math.round(espCond) : "-"}`);
+  setText($("levelV"), Math.round(level * 100) + "%");
+  setText($("actV"), Math.round(activity * 100) + "%");
+  setText($("hzV"), currentHz ? `${PW.lastNote} · ${currentHz.toFixed(0)}Hz` : "-");
+  let sum = 0, n = 0;
+  for (let i = samples.length - 1; i > 0 && samples[i].t > s.t - 10; i--) { const d = samples[i].raw - samples[i - 1].raw; sum += d * d; n++; }
+  const noise = n ? Math.sqrt(sum / n / 2) : 0;
+  setText($("noiseV"), noise.toFixed(1) + " mV");
+  const fresh = performance.now() - lastSampleAt < 1000;
+  const dot = $("liveDot");
+  if (performance.now() < calibratingUntil) {
+    setPill("contactPill", `Recalibrating (${Math.ceil((calibratingUntil - performance.now()) / 1000)} s)`, "warn");
+    if (dot.className !== "dot warn") dot.className = "dot warn";
+  } else if (!fresh) {
+    setPill("contactPill", "No data", "bad");
+    if (dot.className !== "dot bad") dot.className = "dot bad";
+  } else if (noContact || !wasConnected) {
+    setPill("contactPill", "No plant connected", "bad");
+    if (dot.className !== "dot bad") dot.className = "dot bad";
+  } else if (settleCount > 0) {
+    setPill("contactPill", "Settling clips...", "warn");
+    if (dot.className !== "dot warn") dot.className = "dot warn";
+  } else {
+    setPill("contactPill", "Contact OK", "ok");
+    if (dot.className !== "dot ok") dot.className = "dot ok";
+  }
+  if (recording) {
+    const sec = Math.floor((performance.now() - recStart) / 1000);
+    setPill("recPill", `REC ${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`, "bad");
+  } else setPill("recPill", "Not recording", "");
+}
+
+// ---------------- helpers and wiring
+function num(id) { return parseFloat($(id).value); }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function setPill(id, text, cls) {
+  const p = $(id);
+  if (!p) return;
+  const nextCls = "pill" + (cls ? " " + cls : "");
+  if (p.textContent !== text) p.textContent = text;
+  if (p.className !== nextCls) p.className = nextCls;
+}
+
+const labels = {
+  root: v => noteName(v), range: v => v + " mV", shimmer: v => v + "%",
+  waveSens: v => v + "%", space: v => v + "%", vol: v => v + "%"
+};
+const SETTINGS_KEY = "rootnoteSettings1";
+function saveSettings() {
+  const s = {}; for (const id of Object.keys(labels).concat(["stringStyle", "scaleSel", "viewSel", "autoRange", "plantName", "stage", "respOn", "padOn", "harmOn", "calmPulseOn"]))
+    s[id] = $(id).type === "checkbox" ? $(id).checked : $(id).value;
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch (e) {}
+}
+function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+    for (const id in s) if ($(id)) { if ($(id).type === "checkbox") $(id).checked = s[id]; else $(id).value = s[id]; }
+  } catch (e) {}
+}
+function refreshLabels() { for (const id in labels) $(id + "V").textContent = labels[id](num(id)); }
+loadSettings(); refreshLabels();
+document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", () => { refreshLabels(); saveSettings(); }));
+$("stringStyle").addEventListener("change", () => { StringSynth.releaseAll(); updateSound(0); });
+
+$("connectBtn").onclick = connectSerial;
+$("demoBtn").onclick = startDemo;
+$("soundBtn").onclick = startSound;
+$("resetBtn").onclick = resetAndRecalibrate;
+function setDrawerOpen(open) {
+  $("controlDrawer").classList.toggle("open", open);
+  $("drawerBackdrop").classList.toggle("open", open);
+  $("drawerToggleBtn").classList.toggle("on", open);
+}
+$("drawerToggleBtn").onclick = () => setDrawerOpen(!$("controlDrawer").classList.contains("open"));
+$("drawerCloseBtn").onclick = () => setDrawerOpen(false);
+$("drawerBackdrop").onclick = () => setDrawerOpen(false);
+document.addEventListener("keydown", e => { if (e.key === "Escape") setDrawerOpen(false); });
+$("qrBtn").onclick = async () => {
+  $("qrModal").classList.add("open");
+  $("qrAppImg").src = `${espHttpBase}/qr?v=${Date.now()}`;
+  try {
+    const r = await fetch(`${espHttpBase}/status`);
+    if (r.ok) {
+      const st = await r.json();
+      $("qrAppTxt").textContent = st.appUrl;
+      $("wifiStatusTxt").textContent = st.staIp ? `Connected to ${st.staSsid} (${st.staIp}) · mDNS: http://rootnote.local` : `Connecting to ${st.staSsid || "Wi-Fi"}...`;
+    }
+  } catch (e) {
+    $("wifiStatusTxt").textContent = "Press D27 or BOOT on the ESP32 to show the live site QR & IP on OLED.";
+  }
+};
+$("qrCloseBtn").onclick = () => $("qrModal").classList.remove("open");
+$("qrModal").onclick = e => { if (e.target === $("qrModal")) $("qrModal").classList.remove("open"); };
+$("wifiSaveBtn").onclick = async () => {
+  const ssid = $("wifiSsid").value, pass = $("wifiPass").value;
+  if (!ssid.trim()) return;
+  try {
+    const body = new URLSearchParams({ ssid, pass });
+    const r = await fetch(`${espHttpBase}/wifi`, { method: "POST", body });
+    $("wifiStatusTxt").textContent = r.ok ? "Saved! Joining Wi-Fi — check OLED for the new IP/QR." : "Save failed";
+  } catch (e) {
+    $("wifiStatusTxt").textContent = "Open the page from the ESP32 IP or rootnote.local to change Wi-Fi.";
+  }
+};
+
+// Auto-connect WebSocket immediately when opened from ESP32 Wi-Fi or QR code
+if (isEspHost) {
+  connectWs(location.hostname);
+} else if (!("serial" in navigator)) {
+  $("connectBtn").textContent = "Connect Wi-Fi";
+}
+async function resetAndRecalibrate() {
+  try { localStorage.removeItem(SETTINGS_KEY); } catch (e) {}
+  document.querySelectorAll("input, select").forEach(el => {
+    if (el.type === "checkbox") el.checked = el.defaultChecked;
+    else if (el.tagName === "SELECT") { const d = [...el.options].find(o => o.defaultSelected) || el.options[0]; el.value = d.value; }
+    else if (el.id !== "plantName" && el.id !== "stage") el.value = el.defaultValue;
+  });
+  refreshLabels();
+  resetSignal();
+  // Never hard-reboot the ESP32 on recalibrate unless USB Serial itself has stalled — rebooting drops Wi-Fi clients
+  if (port && port.setSignals && performance.now() - lastSampleAt > 2500) await resetBoard();
+  if ((isEspHost || source === "ws" || source === "http") && (source === null || (source === "ws" && (!ws || ws.readyState > 1 || performance.now() - lastSampleAt > 1500)) || (source === "http" && !pollActive))) {
+    connectWs(wsHost);
+  }
+  setPill("contactPill", "Recalibrating (5 s)", "warn");
+  calibratingUntil = performance.now() + 5000;
+}
+let calibratingUntil = 0;
+$("recBtn").onclick = toggleRecording;
+$("saveBtn").onclick = saveCsv;
+document.querySelectorAll("[data-ev]").forEach(b => { b.onclick = () => markEvent(b.dataset.ev); });
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" && e.target.type === "text") return;
+  const map = { w: "water", l: "light", m: "mark" };
+  const key = e.key.toLowerCase();
+  if (map[key] && !e.repeat) markEvent(map[key]);
+});
+
+function frame() {
+  safely("sound", () => { if (performance.now() - lastSampleAt > 500) updateSound(0.05); });
+  safely("signal graph", drawSignal);
+  safely("spectrum", drawHarmonics);
+  safely("tiles", updateTiles);
+  requestAnimationFrame(frame);
+}
+let lastErrShown = 0;
+function safely(what, fn) {
+  try { fn(); }
+  catch (e) {
+    console.error(what, e);
+    const now = performance.now();
+    if (now - lastErrShown > 1000) {
+      lastErrShown = now;
+      const p = document.getElementById("errPill");
+      p.textContent = `Error (${what}): ${e.message}`;
+      p.style.display = "";
+      clearTimeout(p._t); p._t = setTimeout(() => { p.style.display = "none"; }, 10000);
+    }
+  }
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
